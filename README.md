@@ -1,88 +1,152 @@
-# Full Stack FastAPI Template
+# FastAPI + Vue Starter
 
-[![Test Docker Compose](../../actions/workflows/test-docker-compose.yml/badge.svg)](../../actions/workflows/test-docker-compose.yml)
-[![Test Backend](../../actions/workflows/test-backend.yml/badge.svg)](../../actions/workflows/test-backend.yml)
+A production-ready starter built on
+[fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template),
+with the frontend rewritten in **Vue 3** and an **optional Pydantic AI** integration.
 
-## Technology Stack and Features
+Backend, Docker Compose, Traefik, CI and deployment docs are identical to upstream,
+so upstream backend and infra fixes can be merged in without conflict. The Vue
+frontend is a maintained port, not a generated one.
 
-- ⚡ [**FastAPI**](https://fastapi.tiangolo.com) for the Python backend API.
-  - 🧰 [SQLModel](https://sqlmodel.tiangolo.com) for the Python SQL database interactions (ORM).
-  - 🔍 [Pydantic](https://docs.pydantic.dev), used by FastAPI, for the data validation and settings management.
-  - 💾 [PostgreSQL](https://www.postgresql.org) as the SQL database.
-- 🚀 [React](https://react.dev) for the frontend.
-  - 🧩 Built into the backend application and served by FastAPI on the same domain as the API.
-  - 💃 Using TypeScript, hooks, [Vite](https://vitejs.dev), and other parts of a modern frontend stack.
-  - 🎨 [Tailwind CSS](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com) for the frontend components.
-  - 🤖 An automatically generated frontend client.
-  - 🧪 [Playwright](https://playwright.dev) for end-to-end testing.
-  - 🦇 Dark mode support.
-- ☁️ [FastAPI Cloud](https://fastapicloud.com) for deployment.
-- 🐋 [Docker Compose](https://www.docker.com) for local services and self-hosted deployment.
-  - 📞 [Traefik](https://traefik.io) as a reverse proxy with automatic HTTPS.
-- 🔒 Secure password hashing by default.
-- 🔑 JWT (JSON Web Token) authentication.
-- 📫 Email-based password recovery.
-- ✉️ [React Email](https://react.email) for email templates.
-- 📬 [Mailpit](https://mailpit.axllent.org) for local email testing during development.
-- ✅ Tests with [Pytest](https://pytest.org).
-- 🏭 CI (continuous integration) and CD (continuous deployment) based on GitHub Actions.
+## Stack
 
-### Dashboard Login
+- ⚡ **FastAPI** backend: SQLModel, Pydantic, PostgreSQL, JWT auth, email password
+  recovery, Alembic migrations, pytest.
+- 🚀 **Vue 3** frontend (this fork): Vite, TypeScript, Vue Router, TanStack Query
+  for Vue, Tailwind CSS v4, hand-written shadcn-vue style primitives, lucide icons,
+  vue-sonner toasts, zod validation, generated OpenAPI client (`@hey-api/openapi-ts`).
+  Built into `backend/app/frontend` and served by FastAPI on the same domain.
+- 🧪 **Playwright** end-to-end tests (the upstream suite, passing against the Vue UI).
+- 🤖 **Pydantic AI** (optional): a chat agent with typed output, a streaming SSE
+  endpoint, two dependency-aware tools, and tests that run offline with
+  `TestModel`/`FunctionModel`. Off by default.
+- 🐋 Docker Compose with Traefik, Mailpit and PostgreSQL; GitHub Actions CI/CD.
+- ✉️ [React Email](https://react.email) for email templates
+  ([backend/README.md](./backend/README.md)).
 
-![Dashboard login screenshot](img/login.png)
+## Use it
 
-### Dashboard - Admin
+Click **Use this template** on GitHub, or:
 
-![Admin dashboard screenshot](img/dashboard.png)
+```bash
+git clone <your-repo-url> my-project && cd my-project
+```
 
-### Dashboard - Items
+## Quick start (local)
 
-![Items dashboard screenshot](img/dashboard-items.png)
+```bash
+docker compose up -d db mailpit          # Postgres + Mailpit
 
-### Dashboard - Dark Mode
+cd backend
+uv sync
+uv run bash scripts/prestart.sh          # migrate + create first superuser
+uv run fastapi dev                       # API on :8000
 
-![Dark mode dashboard screenshot](img/dashboard-dark.png)
+# in another terminal, from the repo root
+bun install
+bun run dev                              # Vite on :5173
+```
 
-### React Email Templates
+Open <http://localhost:8000/docs> for the API and <http://localhost:8000> once the
+frontend is built (`cd frontend && bun run build`). Full details:
+[development.md](./development.md), [deployment.md](./deployment.md),
+[deployment-docker-compose.md](./deployment-docker-compose.md).
 
-![Email templates screenshot](img/react-email.png)
+## Optional Pydantic AI assistant
 
-### Mailpit - Local Email Testing
+The AI code is a self-contained module that the base install never imports:
 
-![Mailpit screenshot](img/mailpit.png)
+```bash
+cd backend
+uv sync --extra ai                       # installs pydantic-ai>=2.84,<3
+```
 
-### Interactive API Documentation
+Enable it in `.env`:
 
-![API docs](img/docs.png)
+```dotenv
+AI_ENABLED=true
+AI_MODEL=openai:gpt-6.1-sol              # any pydantic-ai model string
+```
 
-## How to Use It
+Provider credentials come from the provider's own environment variable (for example
+`OPENAI_API_KEY`) — not from `Settings`, not from committed `.env`.
 
-Click the **Use this template** button at the top of this page to create a new repository.
+With `AI_ENABLED=true` two routes appear under `/api/v1/ai`:
 
-## Backend Development
+- `POST /ai/chat` — `{"message": "..."}` → typed `AIAnswer {answer, used_tool}`.
+- `POST /ai/chat/stream` — same body, SSE `text/event-stream` of text deltas.
 
-Backend docs: [backend/README.md](./backend/README.md).
+The agent (`backend/app/ai/agent.py`) receives the DB session and current user as
+`AgentDeps` via `RunContext` and ships two tools — `list_my_items`, `my_account` —
+that read the authenticated user's data. Tests live in `backend/tests/ai/` and run
+with no database, network or API keys:
 
-## Frontend Development
+```bash
+cd backend
+env -u PYTHONPATH uv run --extra ai pytest tests/ai -q
+```
 
-Frontend docs: [frontend/README.md](./frontend/README.md).
+Useful starting points: `backend/app/ai/deps.py`, `backend/app/ai/agent.py`,
+`backend/app/api/routes/ai.py`. To add a tool, decorate a function on the agent
+with `@ai_agent.tool` and take `ctx: RunContext[AgentDeps]`.
 
-## Deployment
+## Agent skills
 
-FastAPI Cloud deployment: [deployment.md](./deployment.md).
+`.agents/skills/` (mirrored in `.claude/skills/`) contains:
 
-Self-hosted deployment with Docker Compose: [deployment-docker-compose.md](./deployment-docker-compose.md).
+- `pydantic-ai-backend` — this repo's conventions for the AI module.
+- Pydantic AI's own bundled skills (`building-pydantic-ai-agents`,
+  `advising-pydantic-ai-repos`, migration skills, …) vendored as real files.
+- `fastapi`, `sqlmodel`, `typer`, `library-skills` — framework skills from the
+  same install.
 
-## Development
+Refresh the vendored skills after upgrading dependencies with
+`uvx library-skills --all --claude --yes` (then re-copy any symlinks as real
+files before committing). [AGENTS.md](./AGENTS.md) holds the repo commands and
+layout for coding agents.
 
-General development docs: [development.md](./development.md).
+## Keeping in sync with upstream
 
-This includes the local FastAPI and Vite workflow, Docker Compose services, `.env` configuration, and more.
+```bash
+git remote add upstream https://github.com/fastapi/full-stack-fastapi-template.git
+git fetch upstream
+git merge upstream/master                # resolve conflicts in frontend/ by keeping ours
+```
 
-## Release Notes
+Rules of thumb:
 
-Check the file [release-notes.md](./release-notes.md).
+- **Backend, compose, CI, docs**: take upstream changes as-is.
+- **Frontend**: keep this port. If upstream changes a frontend behavior you want,
+  port the change by hand. `git checkout --ours frontend/` on conflict is the
+  starting point, then port what matters.
 
-## License
+## Tests
 
-The Full Stack FastAPI Template is licensed under the terms of the MIT license.
+```bash
+# Backend (needs Postgres; `docker compose up -d db` first, or point DATABASE_URL at one)
+cd backend && uv run pytest -q
+
+# Frontend typecheck, lint and production build
+cd frontend && bun run build && bun run lint
+
+# End-to-end (needs the stack running; defaults to localhost:5173)
+cd frontend && bunx playwright test --project=chromium
+```
+
+## Frontend notes
+
+- Pages: login, signup, recover password, reset password, dashboard, items CRUD,
+  settings (profile / password / delete account), admin users, 404.
+- The generated API client in `frontend/src/client/` is framework-neutral and kept
+  as upstream generates it: `cd frontend && bun run generate-client`.
+- Theme: dark by default, light/system switchable, persisted in
+  `localStorage['vite-ui-theme']`.
+- Sign-in stores the JWT in `localStorage['access_token']` (same contract as
+  upstream, which the e2e setup relies on). Harden to httpOnly cookies if your
+  threat model needs it.
+
+## Credits and license
+
+Built on [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template)
+(MIT). See [LICENSE](./LICENSE) and [release-notes.md](./release-notes.md) for
+upstream history.
