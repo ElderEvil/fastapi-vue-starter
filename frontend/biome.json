@@ -6,7 +6,6 @@
       "**",
       "!**/dist/**/*",
       "!**/node_modules/**/*",
-      "!**/*.vue",
       "!**/src/client/**/*",
       "!**/src/components/ui/**/*",
       "!**/playwright-report",
@@ -22,6 +21,7 @@
         "noArrayIndexKey": "off"
       },
       "style": {
+        "useVueMultiWordComponentNames": "off",
         "noNonNullAssertion": "off",
         "noParameterAssign": "error",
         "useSelfClosingElements": "error",
@@ -37,6 +37,9 @@
       "quoteStyle": "double",
       "semicolons": "asNeeded"
     }
+  },
+  "html": {
+    "experimentalFullSupportEnabled": true
   },
   "css": {
     "parser": {

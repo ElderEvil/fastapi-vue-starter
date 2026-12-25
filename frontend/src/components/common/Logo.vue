@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import { RouterLink } from "vue-router"
-
-import { cn } from "@/lib/utils"
 import { useTheme } from "@/lib/theme"
+import { cn } from "@/lib/utils"
 
 const props = withDefaults(
   defineProps<{
