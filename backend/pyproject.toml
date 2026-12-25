@@ -20,6 +20,9 @@ dependencies = [
     "pwdlib[argon2,bcrypt]>=0.3.1",
 ]
 
+[project.optional-dependencies]
+ai = ["pydantic-ai>=2.84,<3"]
+
 [dependency-groups]
 dev = [
     "pytest<10.0.0,>=7.4.3",

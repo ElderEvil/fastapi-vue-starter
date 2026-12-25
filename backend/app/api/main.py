@@ -12,3 +12,8 @@ api_router.include_router(items.router)
 
 if settings.FASTAPI_ENV == "development":
     api_router.include_router(private.router)
+
+if settings.AI_ENABLED:
+    from app.api.routes import ai
+
+    api_router.include_router(ai.router)
