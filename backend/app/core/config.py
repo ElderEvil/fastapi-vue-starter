@@ -30,6 +30,12 @@ class Settings(BaseSettings):
     SENTRY_DSN: HttpUrl | None = None
     DATABASE_URL: PostgresDsn
 
+    # Optional Pydantic AI assistant. Disabled by default; requires the `ai`
+    # optional dependency. Provider API keys (e.g. OPENAI_API_KEY) are read from
+    # provider environment variables by Pydantic AI, never stored in settings.
+    AI_ENABLED: bool = False
+    AI_MODEL: str = "openai:gpt-6.1-sol"
+
     @field_validator("DATABASE_URL", mode="before")
     @classmethod
     def _use_psycopg_driver(cls, value: str | PostgresDsn) -> str:
