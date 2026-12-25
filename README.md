@@ -76,6 +76,11 @@ With `AI_ENABLED=true` two routes appear under `/api/v1/ai`:
 - `POST /ai/chat` — `{"message": "..."}` → typed `AIAnswer {answer, used_tool}`.
 - `POST /ai/chat/stream` — same body, SSE `text/event-stream` of text deltas.
 
+Messages are limited to 4000 characters and a question to five model requests.
+Without a provider key `/ai/chat` answers 503, and 502 when the provider fails; the
+stream sends the same text as an `error` event. There is no per-user rate limit, so
+add one before opening the assistant to the public.
+
 The agent (`backend/app/ai/agent.py`) receives the DB session and current user as
 `AgentDeps` via `RunContext` and ships two tools — `list_my_items`, `my_account` —
 that read the authenticated user's data. Tests live in `backend/tests/ai/` and run
