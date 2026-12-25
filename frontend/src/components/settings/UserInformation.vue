@@ -4,7 +4,7 @@ import { computed, ref, watch } from "vue"
 import { toast } from "vue-sonner"
 import { z } from "zod"
 
-import { type UserUpdateMe, UsersService } from "@/client"
+import { UsersService, type UserUpdateMe } from "@/client"
 import Button from "@/components/ui/Button.vue"
 import Input from "@/components/ui/Input.vue"
 import Label from "@/components/ui/Label.vue"
