@@ -230,8 +230,9 @@ test("Selected mode is preserved across sessions", async ({ page }) => {
       document.documentElement.classList.contains("dark"),
     )
   ) {
+    // Selecting an option closes the menu; the next click on the trigger reopens it.
     await page.getByTestId("light-mode").click()
-    await page.getByTestId("theme-button").click()
+    await expect(page.getByTestId("light-mode")).not.toBeVisible()
   }
 
   const isLightMode = await page.evaluate(() =>

@@ -1,0 +1,14 @@
+<script setup lang="ts">
+import { cn } from "@/lib/utils"
+
+defineProps<{ class?: string }>()
+</script>
+
+<template>
+  <p
+    data-slot="dialog-description"
+    :class="cn('text-muted-foreground text-sm', $props.class)"
+  >
+    <slot />
+  </p>
+</template>
