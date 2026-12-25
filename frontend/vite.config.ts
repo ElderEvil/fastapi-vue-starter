@@ -1,7 +1,6 @@
 import path from "node:path"
 import tailwindcss from "@tailwindcss/vite"
-import { tanstackRouter } from "@tanstack/router-plugin/vite"
-import react from "@vitejs/plugin-react-swc"
+import vue from "@vitejs/plugin-vue"
 import { defineConfig } from "vite"
 
 // https://vitejs.dev/config/
@@ -15,12 +14,5 @@ export default defineConfig({
       "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
-  plugins: [
-    tanstackRouter({
-      target: "react",
-      autoCodeSplitting: true,
-    }),
-    react(),
-    tailwindcss(),
-  ],
+  plugins: [vue(), tailwindcss()],
 })
