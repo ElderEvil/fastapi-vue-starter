@@ -19,7 +19,7 @@ workflows:
     '.github/workflows/deploy.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.0'
-        - 'oven-sh/setup-bun@v2.2.0'
+        - 'voidzero-dev/setup-vp@v1.23.3'
     '.github/workflows/detect-conflicts.yml':
         - 'eps1lon/actions-label-merge-conflict@v3.1.0'
     '.github/workflows/guard-dependencies.yml':
@@ -34,16 +34,16 @@ workflows:
         - 'astral-sh/setup-uv@v10.4.0'
         - 'dorny/paths-filter@v4.0.3'
         - 'mxschmitt/action-tmate@v3.24'
-        - 'oven-sh/setup-bun@v2.2.0'
         - 're-actors/alls-green@v1.3.0'
+        - 'voidzero-dev/setup-vp@v1.23.3'
     '.github/workflows/pre-commit.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
         - 'astral-sh/setup-uv@v10.4.0'
-        - 'oven-sh/setup-bun@v2.2.0'
         - 'pre-commit-ci/lite-action@v1.2.0'
         - 're-actors/alls-green@v1.3.0'
         - 'tiangolo/pr-push@0.0.4'
+        - 'voidzero-dev/setup-vp@v1.23.3'
     '.github/workflows/prepare-release.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
@@ -110,11 +110,6 @@ dependencies:
         commit: 'sha1-35b54afac29c97fb54faba5b513f8fbd1882f113'
         owner_id: 17984549
         repo_id: 203994683
-    'oven-sh/setup-bun@v2.2.0':
-        ref: 'v2.2.0'
-        commit: 'sha1-0c5077e51419868618aeaa5fe8019c62421857d6'
-        owner_id: 108928776
-        repo_id: 512644635
     'pre-commit-ci/lite-action@v1.2.0':
         ref: 'v1.2.0'
         commit: 'sha1-062bca0919bc9d6e66755cc05074b70c77e111fc'
@@ -145,6 +140,11 @@ dependencies:
         commit: 'sha1-d802fdf59bde80bc3eb8bd3259f4cbeec63de4aa'
         owner_id: 1326112
         repo_id: 1328084088
+    'voidzero-dev/setup-vp@v1.23.3':
+        ref: 'v1.23.3'
+        commit: 'sha1-4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060'
+        owner_id: 149750581
+        repo_id: 1133264797
     'zizmorcore/zizmor-action@v0.9.2':
         ref: 'v0.9.2'
         commit: 'sha1-1b4550e929643b8b26a62303c6bd64814271a4f1'

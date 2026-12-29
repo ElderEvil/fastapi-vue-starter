@@ -12,7 +12,7 @@ members = ["backend"]
 extend-exclude = [
     "img/",
     "uv.lock",
-    "bun.lock",
+    "pnpm-lock.yaml",
     "backend/coverage/",
     "backend/htmlcov/",
     "backend/app/frontend/",
