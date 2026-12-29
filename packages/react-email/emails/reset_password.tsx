@@ -5,10 +5,10 @@ import { Layout } from "../ui/Layout"
 import { Link } from "../ui/Link"
 
 type ResetPasswordProps = {
-  project_name: string
-  username: string
-  link: string
-  valid_hours: string
+  project_name?: string
+  username?: string
+  link?: string
+  valid_hours?: string
 }
 
 export default function ResetPassword({

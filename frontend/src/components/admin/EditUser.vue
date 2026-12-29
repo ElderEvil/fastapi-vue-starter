@@ -28,7 +28,9 @@ const schema = z
     full_name: z.string().optional(),
     password: z
       .union([
-        z.string().min(8, { message: "Password must be at least 8 characters" }),
+        z
+          .string()
+          .min(8, { message: "Password must be at least 8 characters" }),
         z.literal(""),
       ])
       .optional(),
@@ -67,7 +69,8 @@ const mutation = useMutation({
     password?: string
     is_superuser?: boolean
     is_active?: boolean
-  }) => UsersService.updateUser({ path: { user_id: props.user.id }, body: data }),
+  }) =>
+    UsersService.updateUser({ path: { user_id: props.user.id }, body: data }),
   onSuccess: () => {
     showSuccessToast("User updated successfully")
     open.value = false
@@ -175,7 +178,10 @@ function onSubmit() {
           </div>
 
           <div class="flex items-center gap-3">
-            <Checkbox id="edit-user-superuser" v-model="form.values.is_superuser" />
+            <Checkbox
+              id="edit-user-superuser"
+              v-model="form.values.is_superuser"
+            />
             <Label for="edit-user-superuser" class="font-normal">
               Is superuser?
             </Label>

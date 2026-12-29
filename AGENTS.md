@@ -8,7 +8,7 @@ Repository conventions for coding agents.
 - `frontend/` — Vue frontend, managed by the root `pnpm` workspace.
 - `packages/` — shared frontend packages (for example React Email components).
 - `uv.lock` / `pnpm-lock.yaml` — lockfiles at the repo root.
-- Frontend tooling is Vite+ (`vite-plus`, `vp` CLI; see `pnpm-workspace.yaml` catalog and `frontend/vite.config.ts`).
+- Frontend tooling is Vite+ (`vite-plus`, `vp` CLI; see `pnpm-workspace.yaml` catalog, root `vite.config.ts` for Oxlint/Oxfmt, and `frontend/vite.config.ts` for Vite).
 - `.agents/skills/` — agent skills, mirrored in `.claude/skills/`; read the relevant `SKILL.md` before changing that area.
 
 The backend is synced from upstream `fastapi/full-stack-fastapi-template`. The frontend is a Vue port kept in sync with upstream by hand; do not assume upstream frontend code applies verbatim.
@@ -46,7 +46,10 @@ Run from the repo root:
 ```bash
 pnpm install                # install workspace dependencies
 pnpm dev                    # Vite+ dev server on :5173
-pnpm run lint               # lint frontend (Biome)
+pnpm run lint               # Oxlint
+pnpm run fmt                # Oxfmt (write)
+pnpm run fmt:check          # Oxfmt (check only)
+pnpm run check              # format check + lint + typecheck
 pnpm run test               # Playwright tests
 pnpm run build              # typecheck + build to backend/app/frontend, served by FastAPI
 pnpm exec vp toolchain      # show bundled Vite+ tool versions
