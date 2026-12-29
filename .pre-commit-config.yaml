@@ -24,13 +24,13 @@ repos:
         args: [--force-exclude]
   - repo: local
     hooks:
-      - id: local-biome-check
-        name: biome check
-        entry: pnpm run lint
+      - id: local-oxc-check
+        name: oxc check
+        entry: pnpm run check
         pass_filenames: false
         language: system
         types: [text]
-        files: ^frontend/
+        files: ^(frontend/|packages/|vite\.config\.ts)
 
       - id: local-ruff-check
         name: ruff check

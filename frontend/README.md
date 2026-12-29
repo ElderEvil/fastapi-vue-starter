@@ -5,8 +5,8 @@ The frontend is built with [Vite](https://vitejs.dev/), [Vue 3](https://vuejs.or
 ## Requirements
 
 - Node.js 22.18+ or 24.11+ (Vite+ requires one of these)
-- [pnpm](https://pnpm.io/) 11.9+
-- Vite+ (`vite-plus`, installed as a project dev dependency; scripts run the local `vp` CLI)
+- [pnpm](https://pnpm.io/) 12+
+- Vite+ (`vite-plus`, installed as a project dev dependency; scripts run the local `vp` CLI, with Oxc powering lint and format via `vp lint` / `vp fmt` / `vp check`)
 
 ## Quick Start
 

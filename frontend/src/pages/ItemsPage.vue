@@ -63,7 +63,9 @@ const items = computed(() => data.value?.data ?? [])
         <span
           :class="[
             'block max-w-xs truncate',
-            row.description ? 'text-muted-foreground' : 'italic text-muted-foreground',
+            row.description
+              ? 'text-muted-foreground'
+              : 'italic text-muted-foreground',
           ]"
         >
           {{ row.description || "No description" }}

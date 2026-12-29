@@ -56,7 +56,11 @@ const users = computed(() =>
     <DataTable v-else :columns="columns" :data="users">
       <template #cell-full_name="{ row }">
         <div class="flex items-center gap-2">
-          <span :class="cn('font-medium', !row.full_name && 'text-muted-foreground')">
+          <span
+            :class="
+              cn('font-medium', !row.full_name && 'text-muted-foreground')
+            "
+          >
             {{ row.full_name || "N/A" }}
           </span>
           <Badge v-if="row.isCurrentUser" variant="outline" class="text-xs">

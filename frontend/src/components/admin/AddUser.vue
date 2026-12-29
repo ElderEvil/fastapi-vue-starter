@@ -164,7 +164,10 @@ function onSubmit() {
           </div>
 
           <div class="flex items-center gap-3">
-            <Checkbox id="add-user-superuser" v-model="form.values.is_superuser" />
+            <Checkbox
+              id="add-user-superuser"
+              v-model="form.values.is_superuser"
+            />
             <Label for="add-user-superuser" class="font-normal">
               Is superuser?
             </Label>
@@ -177,7 +180,11 @@ function onSubmit() {
         </div>
 
         <DialogFooter>
-          <Button variant="outline" :disabled="isPending" @click="isOpen = false">
+          <Button
+            variant="outline"
+            :disabled="isPending"
+            @click="isOpen = false"
+          >
             Cancel
           </Button>
           <LoadingButton type="submit" :loading="isPending">Save</LoadingButton>
