@@ -5,8 +5,8 @@ import { computed } from "vue"
 
 import { ItemsService } from "@/client"
 import DataTable from "@/components/common/DataTable.vue"
-import PendingItems from "@/components/common/PendingItems.vue"
 import type { DataTableColumn } from "@/components/common/data-table"
+import PendingItems from "@/components/common/PendingItems.vue"
 import AddItem from "@/components/items/AddItem.vue"
 import CopyId from "@/components/items/CopyId.vue"
 import ItemActionsMenu from "@/components/items/ItemActionsMenu.vue"
@@ -63,7 +63,9 @@ const items = computed(() => data.value?.data ?? [])
         <span
           :class="[
             'block max-w-xs truncate',
-            row.description ? 'text-muted-foreground' : 'italic text-muted-foreground',
+            row.description
+              ? 'text-muted-foreground'
+              : 'italic text-muted-foreground',
           ]"
         >
           {{ row.description || "No description" }}

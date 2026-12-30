@@ -1,4 +1,8 @@
+import threading
+import time
 from collections.abc import Iterator
+from typing import Any
+from unittest.mock import patch
 
 import pytest
 
@@ -100,3 +104,36 @@ def test_test_model_runs_tools_and_returns_typed_output(deps: AgentDeps) -> None
     assert isinstance(result.output, AIAnswer)
     assert result.output.answer
     assert result.usage.tool_calls == 2
+
+
+def test_tools_never_use_the_session_at_the_same_time(deps: AgentDeps) -> None:
+    """A Session is not safe to share, and models may ask for several tools at once."""
+    busy = threading.Lock()
+    overlaps = 0
+    real_exec = deps.session.exec
+
+    def watched_exec(*args: Any, **kwargs: Any) -> Any:
+        nonlocal overlaps
+        if not busy.acquire(blocking=False):
+            overlaps += 1
+            return real_exec(*args, **kwargs)
+        try:
+            time.sleep(0.02)
+            return real_exec(*args, **kwargs)
+        finally:
+            busy.release()
+
+    def model_function(messages: list[Any], _info: AgentInfo) -> ModelResponse:
+        if len(messages) == 1:
+            return ModelResponse(
+                parts=[ToolCallPart("list_my_items", {}) for _ in range(4)]
+            )
+        return ModelResponse(parts=[ToolCallPart("final_result", {"answer": "done"})])
+
+    with patch.object(deps.session, "exec", watched_exec):
+        result = ai_agent.run_sync(
+            "Items?", deps=deps, model=FunctionModel(model_function)
+        )
+
+    assert result.output.answer == "done"
+    assert overlaps == 0

@@ -20,8 +20,10 @@ const mobileOpen = ref(false)
       <AppSidebar />
     </aside>
 
-    <div
+    <button
       v-if="mobileOpen"
+      type="button"
+      aria-label="Close menu"
       class="fixed inset-0 z-40 bg-black/50 md:hidden"
       @click="mobileOpen = false"
     />

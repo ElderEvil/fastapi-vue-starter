@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vp dev",
     "build": "vue-tsc -p tsconfig.build.json --noEmit && vp build",
-    "lint": "biome check --no-errors-on-unmatched --files-ignore-unknown=true ./src ./tests",
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check",
+    "check": "vp check",
     "preview": "vp preview",
     "generate-client": "openapi-ts",
     "test": "vp exec playwright test",
@@ -28,7 +31,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
     "@hey-api/openapi-ts": "0.97.3",
     "@playwright/test": "1.65.1",
     "@types/node": "^26.6.11",
