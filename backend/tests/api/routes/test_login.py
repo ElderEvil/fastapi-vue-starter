@@ -1,11 +1,13 @@
+from datetime import timedelta
 from unittest.mock import patch
+from uuid import uuid4
 
 from fastapi.testclient import TestClient
 from pwdlib.hashers.bcrypt import BcryptHasher
 from sqlmodel import Session
 
 from app.core.config import settings
-from app.core.security import get_password_hash, verify_password
+from app.core.security import create_access_token, get_password_hash, verify_password
 from app.crud import create_user
 from app.models import User, UserCreate
 from app.utils import generate_password_reset_token
@@ -189,3 +191,14 @@ def test_login_with_argon2_password_keeps_hash(client: TestClient, db: Session) 
 
     assert user.hashed_password == original_hash
     assert user.hashed_password.startswith("$argon2")
+
+
+def test_stale_session_requires_login(client: TestClient) -> None:
+    token = create_access_token(uuid4(), timedelta(minutes=5))
+    for route in ("/users/me", "/items/"):
+        response = client.get(
+            f"{settings.API_V1_STR}{route}",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        assert response.status_code == 401
+        assert response.headers["www-authenticate"] == "Bearer"

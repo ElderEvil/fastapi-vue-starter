@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { provide, ref } from "vue"
+import { provide, ref, watch } from "vue"
 
 import { TABS_KEY } from "./tabs-context"
 
@@ -9,6 +9,12 @@ const props = withDefaults(
 )
 
 const active = ref(props.modelValue ?? props.defaultValue)
+watch(
+  () => props.modelValue,
+  (value) => {
+    if (value !== undefined) active.value = value
+  },
+)
 const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>()
 
 const setActive = (value: string) => {

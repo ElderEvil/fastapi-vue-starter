@@ -46,13 +46,6 @@ repos:
         language: unsupported
         types_or: [python, markdown]
 
-      - id: local-mypy
-        name: mypy check
-        entry: uv run --all-packages --extra ai mypy backend/app
-        require_serial: true
-        language: unsupported
-        pass_filenames: false
-
       - id: local-ty
         name: ty check
         entry: uv run --all-packages --extra ai ty check backend/app

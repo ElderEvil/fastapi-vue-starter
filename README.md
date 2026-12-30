@@ -4,9 +4,7 @@ A production-ready starter built on
 [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template),
 with the frontend rewritten in **Vue 3** and an **optional Pydantic AI** integration.
 
-Backend, Docker Compose, Traefik, CI and deployment docs are identical to upstream,
-so upstream backend and infra fixes can be merged in without conflict. The Vue
-frontend is a maintained port, not a generated one.
+The backend uses [evillab-kit](https://github.com/ElderEvil/evillab-kit) for UTC timestamps, paginated responses, request IDs and application errors.
 
 ## Stack
 
@@ -34,6 +32,8 @@ git clone <your-repo-url> my-project && cd my-project
 
 ## Quick start (local)
 
+Podman users can run `podman compose up -d db mailpit` or use the [standalone instructions](development.md#standalone-podman).
+
 ```bash
 docker compose up -d db mailpit          # Postgres + Mailpit
 
@@ -46,6 +46,8 @@ uv run fastapi dev                       # API on :8000
 pnpm install
 pnpm dev                                 # Vite+ dev server on :5173
 ```
+
+After setup, Zed’s **FastAPI Vue: Start dev servers** task launches both servers. Sign in and visit [the styleguide](http://localhost:5173/styleguide) to explore the theme and components.
 
 Open <http://localhost:8000/docs> for the API and <http://localhost:8000> once the
 frontend is built (`pnpm run build`). Full details:
