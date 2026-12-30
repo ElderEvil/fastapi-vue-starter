@@ -2,6 +2,22 @@
 
 You can deploy the project to your own remote server with Docker Compose. The deployment configuration includes Traefik to handle HTTPS and route incoming traffic to the application.
 
+## Upgrading PostgreSQL 18 to 19
+
+Fresh installations can skip this section. For an existing deployment, plan a [PostgreSQL major version upgrade](https://www.postgresql.org/docs/19/upgrading.html) before starting the new stack. Changing the image tag does not migrate the database.
+
+1. Stop application writes and keep the PostgreSQL 18 server running. Back up the database outside the repository. Preserve the deployment secrets, including `SECRET_KEY`.
+2. Start a fresh PostgreSQL 19 instance with an **empty, separate volume** and the same database and role names. Keep the original volume for rollback.
+3. Restore the backup before running application migrations. The example below uses the default `postgres` role and `app` database. Set `PG18_CONTAINER` and `PG19_CONTAINER` to the respective container names. For rootless Podman, substitute `podman` for `docker`.
+
+```bash
+umask 077
+docker exec "$PG18_CONTAINER" pg_dump -U postgres -Fc app > "$HOME/starter-pg18.dump"
+docker exec -i "$PG19_CONTAINER" pg_restore --exit-on-error -U postgres -d app < "$HOME/starter-pg18.dump"
+```
+
+4. Verify the restored accounts, items and Alembic revision. Point the deployment at the new database, run the usual migrations and check sign-in and item access before resuming writes. Keep the backup and the old volume until the upgrade is verified.
+
 ## Preparation
 
 * Have a remote server ready and available.

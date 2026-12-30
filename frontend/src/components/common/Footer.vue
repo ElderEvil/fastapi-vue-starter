@@ -27,10 +27,10 @@ const currentYear = new Date().getFullYear()
           :href="link.href"
           target="_blank"
           rel="noopener noreferrer"
-          :aria-label="link.label"
           class="text-muted-foreground transition-colors hover:text-foreground"
         >
-          <component :is="link.icon" class="h-5 w-5" />
+          <component :is="link.icon" class="h-5 w-5" aria-hidden="true" />
+          <span class="sr-only">{{ link.label }}</span>
         </a>
       </div>
     </div>

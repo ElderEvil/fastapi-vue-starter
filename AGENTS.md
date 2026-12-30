@@ -2,6 +2,10 @@
 
 Repository conventions for coding agents.
 
+## Commits and pull requests
+
+Follow the [commit and PR title guide](CONTRIBUTING.md#commit-and-pr-titles). Start with one emoji, a space and a short imperative summary in sentence case, for example `🐛 Handle expired sessions`. Omit the trailing period and leave the PR number to GitHub. Prefer squash merges for a single focused change.
+
 ## Layout
 
 - `backend/` — FastAPI + SQLModel + Postgres app, Python >=3.14, managed by the root `uv` workspace.
