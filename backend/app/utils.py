@@ -24,7 +24,7 @@ def render_email_template(*, template_name: str, context: dict[str, Any]) -> str
     template_str = (
         Path(__file__).parent / "email-templates" / template_name
     ).read_text()
-    template: Template = Template(template_str)
+    template: Template = Template(template_str, autoescape=True)
     html_content = template.render(context)
     return html_content
 

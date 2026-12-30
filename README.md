@@ -19,7 +19,7 @@ The backend uses [evillab-kit](https://github.com/ElderEvil/evillab-kit) for UTC
   endpoint, two dependency-aware tools, and tests that run offline with
   `TestModel`/`FunctionModel`. Off by default.
 - 🐋 Docker Compose with Traefik, Mailpit and PostgreSQL; GitHub Actions CI/CD.
-- ✉️ [React Email](https://react.email) for email templates
+- ✉️ [Maizzle](https://maizzle.com/docs) for email templates
   ([backend/README.md](./backend/README.md)).
 
 ## Use it

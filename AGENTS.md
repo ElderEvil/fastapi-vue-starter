@@ -10,7 +10,7 @@ Follow the [commit and PR title guide](CONTRIBUTING.md#commit-and-pr-titles). St
 
 - `backend/` — FastAPI + SQLModel + Postgres app, Python >=3.14, managed by the root `uv` workspace.
 - `frontend/` — Vue frontend, managed by the root `pnpm` workspace.
-- `packages/` — shared frontend packages (for example React Email components).
+- `packages/` — shared frontend packages (for example Maizzle email templates).
 - `uv.lock` / `pnpm-lock.yaml` — lockfiles at the repo root.
 - Frontend tooling is Vite+ (`vite-plus`, `vp` CLI; see `pnpm-workspace.yaml` catalog, root `vite.config.ts` for Oxlint/Oxfmt, and `frontend/vite.config.ts` for Vite).
 - `.agents/skills/` — agent skills, mirrored in `.claude/skills/`; read the relevant `SKILL.md` before changing that area.

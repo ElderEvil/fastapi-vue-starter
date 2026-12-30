@@ -10,7 +10,7 @@ RUN npm install -g pnpm@12.31.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml /app/
 
 COPY frontend/package.json /app/frontend/
-COPY packages/react-email/package.json /app/packages/react-email/
+COPY packages/email/package.json /app/packages/email/
 
 RUN pnpm install --frozen-lockfile
 

@@ -32,6 +32,13 @@ repos:
         types: [text]
         files: ^(frontend/|packages/|vite\.config\.ts)
 
+      - id: export-email-templates
+        name: Export Maizzle email templates
+        entry: pnpm run email:export
+        pass_filenames: false
+        language: system
+        files: ^(packages/email/|backend/app/email-templates/)
+
       - id: local-ruff-check
         name: ruff check
         entry: uv run ruff check --force-exclude --fix --exit-non-zero-on-fix
