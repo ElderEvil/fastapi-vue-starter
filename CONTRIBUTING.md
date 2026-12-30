@@ -1,10 +1,10 @@
 # Contributing
 
-Thank you for your interest in contributing to the Full Stack FastAPI Template! 🙇
+Thank you for contributing to FastAPI Vue Starter!
 
 ## Discussions First
 
-For **big changes** (new features, architectural changes, significant refactoring), please start by opening a [GitHub Discussion](https://github.com/fastapi/full-stack-fastapi-template/discussions) first. This allows the community and maintainers to provide feedback on the approach before you invest significant time in implementation.
+For **big changes** (new features, architectural changes, significant refactoring), please start by opening an [issue](https://github.com/ElderEvil/fastapi-vue-starter/issues) first. This allows the community and maintainers to provide feedback on the approach before you invest significant time in implementation.
 
 For small, straightforward changes, you can go directly to a Pull Request without starting a discussion first. This includes:
 
@@ -14,11 +14,30 @@ For small, straightforward changes, you can go directly to a Pull Request withou
 - Minor code improvements (e.g., removing unused code)
 
 Note that PRs from non-team members are not allowed to modify `pyproject.toml` or `uv.lock`, to prevent supply chain risk.
-If you would like to add a new dependency, create a new [Discussion](https://github.com/fastapi/full-stack-fastapi-template/discussions) to explain why.
+If you would like to add a new dependency, create a new [issue](https://github.com/ElderEvil/fastapi-vue-starter/issues) to explain why.
 
 ## Developing
 
 For detailed instructions on setting up your development environment, running the stack, linting, pre-commit hooks, and more, see the [Development Guide](development.md).
+
+## Commit and PR titles
+
+Use one emoji followed by a space and a short imperative summary. Capitalize the first word, keep the rest in sentence case and omit the final period. Choose the emoji that best describes the main change.
+
+| Change | Example |
+| --- | --- |
+| Feature | ✨ Add item search |
+| Fix | 🐛 Handle expired sessions |
+| Refactor | ♻️ Extract the item service |
+| Performance | ⚡️ Batch item lookups |
+| Security | 🔒️ Restrict item access to the owner |
+| Tests | ✅ Cover token expiry |
+| Documentation | 📝 Document local setup |
+| CI and tooling | 👷 Fix the backend image build |
+| Dependencies | ⬆️ Bump Vue Router |
+| Release | 🔖 Release version 1.0.0 |
+
+Use the same style for the PR title. For a focused PR, prefer **Squash and merge** and check the proposed title before merging. GitHub adds the PR number, so leave it out of the title you write. Put context, trade-offs and migration steps in the body.
 
 ## Pull Requests
 
@@ -65,4 +84,4 @@ You have amazing tools at hand, use them wisely to help effectively.
 
 ## Questions?
 
-If you have questions about contributing, feel free to open a [GitHub Discussion](https://github.com/fastapi/full-stack-fastapi-template/discussions).
+If you have questions about contributing, feel free to open an [issue](https://github.com/ElderEvil/fastapi-vue-starter/issues).
