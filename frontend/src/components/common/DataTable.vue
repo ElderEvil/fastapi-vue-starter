@@ -109,7 +109,9 @@ function setPage(index: number) {
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div class="text-sm text-muted-foreground">
           Showing {{ from }} to {{ to }} of
-          <span class="font-medium text-foreground">{{ props.data.length }}</span>
+          <span class="font-medium text-foreground">{{
+            props.data.length
+          }}</span>
           entries
         </div>
         <div class="flex items-center gap-x-2">

@@ -4,8 +4,8 @@ import { Heading } from "../ui/Heading"
 import { Layout } from "../ui/Layout"
 
 type TestEmailProps = {
-  project_name: string
-  email: string
+  project_name?: string
+  email?: string
 }
 
 export default function TestEmail({

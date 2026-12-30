@@ -57,7 +57,11 @@ function onSubmit() {
         </DialogHeader>
 
         <DialogFooter class="mt-4">
-          <Button variant="outline" :disabled="isPending" @click="isOpen = false">
+          <Button
+            variant="outline"
+            :disabled="isPending"
+            @click="isOpen = false"
+          >
             Cancel
           </Button>
           <LoadingButton

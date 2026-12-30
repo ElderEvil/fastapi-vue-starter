@@ -6,10 +6,10 @@ import { Layout } from "../ui/Layout"
 import { Link } from "../ui/Link"
 
 type NewAccountProps = {
-  project_name: string
-  username: string
-  password: string
-  link: string
+  project_name?: string
+  username?: string
+  password?: string
+  link?: string
 }
 
 export default function NewAccount({

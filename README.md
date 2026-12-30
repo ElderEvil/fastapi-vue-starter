@@ -12,7 +12,7 @@ frontend is a maintained port, not a generated one.
 
 - ⚡ **FastAPI** backend: SQLModel, Pydantic, PostgreSQL, JWT auth, email password
   recovery, Alembic migrations, pytest.
-- 🚀 **Vue 3** frontend (this fork): Vite+ (Vite 8 / Rolldown, `vp` CLI) on pnpm, TypeScript, Vue Router, TanStack Query
+- 🚀 **Vue 3** frontend (this fork): Vite+ (Vite 8 / Rolldown, Oxlint + Oxfmt via Oxc, `vp` CLI) on pnpm 12, TypeScript, Vue Router, TanStack Query
   for Vue, Tailwind CSS v4, hand-written shadcn-vue style primitives, lucide icons,
   vue-sonner toasts, zod validation, generated OpenAPI client (`@hey-api/openapi-ts`).
   Built into `backend/app/frontend` and served by FastAPI on the same domain.
@@ -42,7 +42,7 @@ uv sync
 uv run bash scripts/prestart.sh          # migrate + create first superuser
 uv run fastapi dev                       # API on :8000
 
-# in another terminal, from the repo root (Node 22.18+ / 24.11+, pnpm 11.9+)
+# in another terminal, from the repo root (Node 22.18+ / 24.11+, pnpm 12+)
 pnpm install
 pnpm dev                                 # Vite+ dev server on :5173
 ```
@@ -75,6 +75,11 @@ With `AI_ENABLED=true` two routes appear under `/api/v1/ai`:
 
 - `POST /ai/chat` — `{"message": "..."}` → typed `AIAnswer {answer, used_tool}`.
 - `POST /ai/chat/stream` — same body, SSE `text/event-stream` of text deltas.
+
+Messages are limited to 4000 characters and a question to five model requests.
+Without a provider key `/ai/chat` answers 503, and 502 when the provider fails; the
+stream sends the same text as an `error` event. There is no per-user rate limit, so
+add one before opening the assistant to the public.
 
 The agent (`backend/app/ai/agent.py`) receives the DB session and current user as
 `AgentDeps` via `RunContext` and ships two tools — `list_my_items`, `my_account` —
@@ -126,8 +131,8 @@ Rules of thumb:
 # Backend (needs Postgres; `docker compose up -d db` first, or point DATABASE_URL at one)
 cd backend && uv run pytest -q
 
-# Frontend typecheck, lint and production build
-pnpm run build && pnpm run lint
+# Frontend format check, lint, typecheck and production build
+pnpm run check && pnpm run build
 
 # End-to-end (needs the stack running; defaults to localhost:5173)
 cd frontend && pnpm exec playwright test --project=chromium
@@ -142,6 +147,8 @@ cd frontend && pnpm exec playwright test --project=chromium
 - Frontend scripts run through the project-local [Vite+](https://viteplus.dev/)
   CLI (`vp`, installed by `vite-plus`); `pnpm exec vp toolchain` prints the
   bundled Vite, Rolldown, Vitest and Oxc versions.
+- Linting and formatting use **Oxc** via Vite+ (`vp lint`/`vp fmt`/`vp check`,
+  configured in the root `vite.config.ts`); `pnpm run fmt` formats.
 - Theme: dark by default, light/system switchable, persisted in
   `localStorage['vite-ui-theme']`.
 - Sign-in stores the JWT in `localStorage['access_token']` (same contract as

@@ -2,7 +2,7 @@ FROM node:24-alpine AS frontend-build
 
 WORKDIR /app
 
-RUN npm install -g pnpm@11.9.0
+RUN npm install -g pnpm@12.31.0
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml /app/
 COPY frontend/package.json /app/frontend/
