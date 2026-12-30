@@ -103,15 +103,13 @@ dependencies = [
     { name = "alembic" },
     { name = "email-validator" },
     { name = "emails" },
-    { name = "evillab-kit" },
+    { name = "evillab-kit", extra = ["auth"] },
     { name = "fastapi", extra = ["standard"] },
     { name = "httpx" },
     { name = "jinja2" },
     { name = "psycopg", extra = ["binary"] },
-    { name = "pwdlib", extra = ["argon2", "bcrypt"] },
     { name = "pydantic" },
     { name = "pydantic-settings" },
-    { name = "pyjwt" },
     { name = "python-multipart" },
     { name = "sentry-sdk", extra = ["fastapi"] },
     { name = "sqlmodel" },
@@ -135,16 +133,14 @@ requires-dist = [
     { name = "alembic", specifier = ">=1.19.1,<2.0.0" },
     { name = "email-validator", specifier = ">=2.1.0.post1,<3.0.0.0" },
     { name = "emails", specifier = ">=1.1.2,<2.0" },
-    { name = "evillab-kit", specifier = ">=0.1.1,<0.2.0" },
+    { name = "evillab-kit", extras = ["auth"], specifier = ">=0.2.0,<0.3.0" },
     { name = "fastapi", extras = ["standard"], specifier = ">=0.141.1,<1.0.0" },
     { name = "httpx", specifier = ">=0.25.1,<1.0.0" },
     { name = "jinja2", specifier = ">=3.1.4,<4.0.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.6,<4.0.0" },
-    { name = "pwdlib", extras = ["argon2", "bcrypt"], specifier = ">=0.3.1" },
     { name = "pydantic", specifier = ">=2.13.5" },
     { name = "pydantic-ai", marker = "extra == 'ai'", specifier = ">=2.84,<3" },
     { name = "pydantic-settings", specifier = ">=2.2.1,<3.0.0" },
-    { name = "pyjwt", specifier = ">=2.15.0,<3.0.0" },
     { name = "python-multipart", specifier = ">=0.0.27,<1.0.0" },
     { name = "sentry-sdk", extras = ["fastapi"], specifier = ">=2.70.0,<3.0.0" },
     { name = "sqlmodel", specifier = ">=0.0.46,<1.0.0" },
@@ -765,7 +761,7 @@ wheels = [
 
 [[package]]
 name = "evillab-kit"
-version = "0.1.1"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
@@ -773,9 +769,15 @@ dependencies = [
     { name = "sqlmodel" },
     { name = "starlette" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/06/33/6474d7e8a0bec8101dbb6e6921e80fe25dc6ad38899bca511622d6754285/evillab_kit-0.1.1.tar.gz", hash = "sha256:477024e6d6ddbb1baa9fd0e6405bd041b574a39188865948b824799187597bab", size = 12407, upload-time = "2026-12-30T08:25:14.459Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/be/ba/785873a34c742763f44b2484dcf1b9fe353650ad04fd560f888c51e3e9a5/evillab_kit-0.2.0.tar.gz", hash = "sha256:6348940e45d698d2d48dc2ab23b782538b95539c0e7cfc0b0901507a226f87ef", size = 16508, upload-time = "2026-12-30T18:41:56.55Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4b/1f/884d70be85f02ee0d365c597bc10c3b92206bea92b18b5fe762c032b14a9/evillab_kit-0.1.1-py3-none-any.whl", hash = "sha256:70f7091329426f0554bc7218e981b75b55abc4de3f83a24dbca0a6e4b46509b3", size = 10584, upload-time = "2026-12-30T08:25:13.513Z" },
+    { url = "https://files.pythonhosted.org/packages/bd/19/cea8e0fcec4d2600e31ae62b6e1f6359a058c8734b37369d931d771505a3/evillab_kit-0.2.0-py3-none-any.whl", hash = "sha256:e3325adfc5aba9d0d5fe8025970a8a631e97df8eea9371fa664778aeaaa4fb64", size = 13247, upload-time = "2026-12-30T18:41:55.907Z" },
+]
+
+[package.optional-dependencies]
+auth = [
+    { name = "pwdlib", extra = ["argon2", "bcrypt"] },
+    { name = "pyjwt" },
 ]
 
 [[package]]

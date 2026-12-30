@@ -2,16 +2,14 @@ from collections.abc import Generator
 from typing import Annotated
 from uuid import UUID
 
-import jwt
+from evillab_kit.auth import InvalidTokenError, decode_access_token
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
-from jwt.exceptions import InvalidTokenError
 from sqlmodel import Session
 
-from app.core import security
 from app.core.config import settings
 from app.core.db import engine
-from app.models import TokenPayload, User
+from app.models import User
 
 reusable_oauth2 = OAuth2PasswordBearer(
     tokenUrl=f"{settings.API_V1_STR}/login/access-token"
@@ -34,11 +32,7 @@ def get_current_user(session: SessionDep, token: TokenDep) -> User:
         headers={"WWW-Authenticate": "Bearer"},
     )
     try:
-        payload = jwt.decode(
-            token, settings.jwt_signing_key, algorithms=[security.ALGORITHM]
-        )
-        token_data = TokenPayload(**payload)
-        user_id = UUID(token_data.sub or "")
+        user_id = UUID(decode_access_token(token, signing_key=settings.jwt_signing_key))
     except InvalidTokenError, ValueError:
         raise invalid_session
     user = session.get(User, user_id)
