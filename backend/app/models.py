@@ -1,12 +1,9 @@
 import uuid
-from datetime import UTC, datetime
+from datetime import datetime
 
+from evillab_kit import Page, utcnow
 from pydantic import EmailStr
 from sqlmodel import Field, Relationship, SQLModel
-
-
-def get_datetime_utc() -> datetime:
-    return datetime.now(UTC)
 
 
 # Shared properties
@@ -51,7 +48,7 @@ class UpdatePassword(SQLModel):
 class User(UserBase, table=True):
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     hashed_password: str
-    created_at: datetime | None = Field(default_factory=get_datetime_utc)
+    created_at: datetime | None = Field(default_factory=utcnow)
     items: list[Item] = Relationship(back_populates="owner", cascade_delete=True)
 
 
@@ -61,9 +58,8 @@ class UserPublic(UserBase):
     created_at: datetime | None = None
 
 
-class UsersPublic(SQLModel):
-    data: list[UserPublic]
-    count: int
+class UsersPublic(Page[UserPublic]):
+    pass
 
 
 # Shared properties
@@ -86,7 +82,7 @@ class ItemUpdate(SQLModel):
 # Database model, database table inferred from class name
 class Item(ItemBase, table=True):
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
-    created_at: datetime | None = Field(default_factory=get_datetime_utc)
+    created_at: datetime | None = Field(default_factory=utcnow)
     owner_id: uuid.UUID = Field(
         foreign_key="user.id", nullable=False, ondelete="CASCADE"
     )
@@ -100,9 +96,8 @@ class ItemPublic(ItemBase):
     created_at: datetime | None = None
 
 
-class ItemsPublic(SQLModel):
-    data: list[ItemPublic]
-    count: int
+class ItemsPublic(Page[ItemPublic]):
+    pass
 
 
 # Generic message

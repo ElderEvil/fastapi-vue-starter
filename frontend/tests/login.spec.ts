@@ -115,3 +115,25 @@ test("Redirects to /login when token is wrong", async ({ page }) => {
   await page.waitForURL("/login")
   await expect(page).toHaveURL("/login")
 })
+
+test("A stale session returns to login and can sign in again", async ({
+  page,
+}) => {
+  await page.goto("/login")
+  await expect(page.getByTestId("email-input")).toBeVisible()
+  await page.evaluate(() => localStorage.setItem("access_token", "stale-token"))
+  await page.goto("/items")
+  await expect(page).toHaveURL(/\/login$/)
+  await expect(page.getByTestId("email-input")).toBeVisible()
+  expect(
+    await page.evaluate(() => localStorage.getItem("access_token")),
+  ).toBeNull()
+  await fillForm(page, firstSuperuser, firstSuperuserPassword)
+  await page.getByRole("button", { name: "Log In" }).click()
+  await expect(page).toHaveURL(/\/$/)
+  const response = page.waitForResponse((r) =>
+    r.url().includes("/api/v1/items/"),
+  )
+  await page.goto("/items")
+  expect((await response).status()).toBe(200)
+})

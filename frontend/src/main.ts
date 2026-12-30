@@ -18,17 +18,22 @@ client.setConfig({
   auth: () => localStorage.getItem("access_token") || "",
 })
 
+const isUnauthorized = (error: unknown) =>
+  error instanceof AxiosError && error.response?.status === 401
+
 const handleApiError = (error: unknown) => {
-  if (
-    error instanceof AxiosError &&
-    [401, 403].includes(error.response?.status ?? 0)
-  ) {
+  if (isUnauthorized(error) && localStorage.getItem("access_token")) {
     localStorage.removeItem("access_token")
-    window.location.href = "/login"
+    window.location.replace("/login")
   }
 }
 
 const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: (attempt, error) => !isUnauthorized(error) && attempt < 3,
+    },
+  },
   queryCache: new QueryCache({
     onError: (error) => handleApiError(error),
   }),
