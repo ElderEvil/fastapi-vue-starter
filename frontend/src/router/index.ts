@@ -36,6 +36,12 @@ const router = createRouter({
       meta: { requiresAuth: true },
       children: [
         {
+          path: "styleguide",
+          name: "styleguide",
+          component: () => import("@/pages/StyleguidePage.vue"),
+          meta: { title: "Styleguide - FastAPI Template" },
+        },
+        {
           path: "",
           name: "dashboard",
           component: () => import("@/pages/DashboardPage.vue"),
