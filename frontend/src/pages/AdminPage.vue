@@ -6,8 +6,8 @@ import { UsersService } from "@/client"
 import AddUser from "@/components/admin/AddUser.vue"
 import UserActionsMenu from "@/components/admin/UserActionsMenu.vue"
 import DataTable from "@/components/common/DataTable.vue"
-import PendingUsers from "@/components/common/PendingUsers.vue"
 import type { DataTableColumn } from "@/components/common/data-table"
+import PendingUsers from "@/components/common/PendingUsers.vue"
 import Alert from "@/components/ui/Alert.vue"
 import Badge from "@/components/ui/Badge.vue"
 import { cn } from "@/lib/utils"
@@ -56,7 +56,11 @@ const users = computed(() =>
     <DataTable v-else :columns="columns" :data="users">
       <template #cell-full_name="{ row }">
         <div class="flex items-center gap-2">
-          <span :class="cn('font-medium', !row.full_name && 'text-muted-foreground')">
+          <span
+            :class="
+              cn('font-medium', !row.full_name && 'text-muted-foreground')
+            "
+          >
             {{ row.full_name || "N/A" }}
           </span>
           <Badge v-if="row.isCurrentUser" variant="outline" class="text-xs">

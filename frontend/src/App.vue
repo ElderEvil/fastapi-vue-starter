@@ -18,10 +18,5 @@ onErrorCaptured((err) => {
 <template>
   <ErrorComponent v-if="hasError" />
   <RouterView v-else />
-  <Toaster
-    :theme="theme"
-    position="top-right"
-    rich-colors
-    close-button
-  />
+  <Toaster :theme="theme" position="top-right" rich-colors close-button />
 </template>

@@ -24,13 +24,13 @@ repos:
         args: [--force-exclude]
   - repo: local
     hooks:
-      - id: local-biome-check
-        name: biome check
-        entry: npm run lint
+      - id: local-oxc-check
+        name: oxc check
+        entry: pnpm run check
         pass_filenames: false
         language: system
         types: [text]
-        files: ^frontend/
+        files: ^(frontend/|packages/|vite\.config\.ts)
 
       - id: local-ruff-check
         name: ruff check
@@ -48,14 +48,14 @@ repos:
 
       - id: local-mypy
         name: mypy check
-        entry: uv run mypy backend/app
+        entry: uv run --all-packages --extra ai mypy backend/app
         require_serial: true
         language: unsupported
         pass_filenames: false
 
       - id: local-ty
         name: ty check
-        entry: uv run ty check backend/app
+        entry: uv run --all-packages --extra ai ty check backend/app
         require_serial: true
         language: unsupported
         pass_filenames: false

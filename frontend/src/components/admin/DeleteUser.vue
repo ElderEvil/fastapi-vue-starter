@@ -21,7 +21,8 @@ const queryClient = useQueryClient()
 const { showSuccessToast, showErrorToast } = useCustomToast()
 
 const mutation = useMutation({
-  mutationFn: (id: string) => UsersService.deleteUser({ path: { user_id: id } }),
+  mutationFn: (id: string) =>
+    UsersService.deleteUser({ path: { user_id: id } }),
   onSuccess: () => {
     showSuccessToast("The user was deleted successfully")
     open.value = false

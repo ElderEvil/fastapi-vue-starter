@@ -4,18 +4,21 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vue-tsc -p tsconfig.build.json --noEmit && vite build",
-    "lint": "biome check --no-errors-on-unmatched --files-ignore-unknown=true ./src ./tests",
-    "preview": "vite preview",
+    "dev": "vp dev",
+    "build": "vue-tsc -p tsconfig.build.json --noEmit && vp build",
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check",
+    "check": "vp check",
+    "preview": "vp preview",
     "generate-client": "openapi-ts",
-    "test": "bunx playwright test",
-    "test:ui": "bunx playwright test --ui"
+    "test": "vp exec playwright test",
+    "test:ui": "vp exec playwright test --ui"
   },
   "dependencies": {
     "@tanstack/vue-query": "^5.108.9",
     "@tailwindcss/vite": "^4.3.5",
-    "axios": "1.22.0",
+    "axios": "1.23.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-vue-next": "^1.0.0",
@@ -23,19 +26,19 @@
     "tailwindcss": "^4.2.1",
     "tw-animate-css": "^1.5.0",
     "vue": "^3.5.48",
-    "vue-router": "^5.7.5",
+    "vue-router": "^5.7.6",
     "vue-sonner": "^2.1.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
     "@hey-api/openapi-ts": "0.97.3",
     "@playwright/test": "1.66.1",
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.2",
     "dotenv": "^18.0.10",
-    "typescript": "^7.1.2",
-    "vite": "^8.4.4",
+    "typescript": "^6.0.3",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
     "vue-tsc": "^3.4.4"
   }
 }

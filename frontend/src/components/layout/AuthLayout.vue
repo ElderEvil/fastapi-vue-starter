@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Appearance from "@/components/layout/Appearance.vue"
 import Footer from "@/components/common/Footer.vue"
 import Logo from "@/components/common/Logo.vue"
+import Appearance from "@/components/layout/Appearance.vue"
 </script>
 
 <template>

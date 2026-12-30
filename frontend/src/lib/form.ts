@@ -49,7 +49,7 @@ export function useZodForm<T extends Values>(schema: any, initial: T) {
   }
 
   function reset(next?: Partial<T>) {
-    const target = { ...baseline, ...(next ?? {}) } as T
+    const target = { ...baseline, ...next } as T
     for (const key of Object.keys(values)) {
       delete (values as Values)[key]
     }

@@ -102,19 +102,12 @@ function onSubmit() {
           :aria-invalid="!!form.errors.confirm_password"
           @blur="form.validateField('confirm_password')"
         />
-        <p
-          v-if="form.errors.confirm_password"
-          class="text-sm text-destructive"
-        >
+        <p v-if="form.errors.confirm_password" class="text-sm text-destructive">
           {{ form.errors.confirm_password }}
         </p>
       </div>
 
-      <LoadingButton
-        type="submit"
-        :loading="isPending"
-        class="self-start"
-      >
+      <LoadingButton type="submit" :loading="isPending" class="self-start">
         Update Password
       </LoadingButton>
     </form>

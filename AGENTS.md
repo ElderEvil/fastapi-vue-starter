@@ -2,12 +2,17 @@
 
 Repository conventions for coding agents.
 
+## Commits and pull requests
+
+Follow the [commit and PR title guide](CONTRIBUTING.md#commit-and-pr-titles). Start with one emoji, a space and a short imperative summary in sentence case, for example `🐛 Handle expired sessions`. Omit the trailing period and leave the PR number to GitHub. Prefer squash merges for a single focused change.
+
 ## Layout
 
 - `backend/` — FastAPI + SQLModel + Postgres app, Python >=3.14, managed by the root `uv` workspace.
-- `frontend/` — Vue frontend, managed by the root `bun` workspace.
+- `frontend/` — Vue frontend, managed by the root `pnpm` workspace.
 - `packages/` — shared frontend packages (for example React Email components).
-- `uv.lock` / `bun.lock` — lockfiles at the repo root.
+- `uv.lock` / `pnpm-lock.yaml` — lockfiles at the repo root.
+- Frontend tooling is Vite+ (`vite-plus`, `vp` CLI; see `pnpm-workspace.yaml` catalog, root `vite.config.ts` for Oxlint/Oxfmt, and `frontend/vite.config.ts` for Vite).
 - `.agents/skills/` — agent skills, mirrored in `.claude/skills/`; read the relevant `SKILL.md` before changing that area.
 
 The backend is synced from upstream `fastapi/full-stack-fastapi-template`. The frontend is a Vue port kept in sync with upstream by hand; do not assume upstream frontend code applies verbatim.
@@ -43,11 +48,15 @@ uv run --extra ai mypy app/ai app/api/routes/ai.py
 Run from the repo root:
 
 ```bash
-bun install                 # install workspace dependencies
-bun run dev                 # Vite dev server on :5173
-bun run lint                # lint frontend
-bun run test                # unit tests
-cd frontend && bun run build   # writes to backend/app/frontend, served by FastAPI
+pnpm install                # install workspace dependencies
+pnpm dev                    # Vite+ dev server on :5173
+pnpm run lint               # Oxlint
+pnpm run fmt                # Oxfmt (write)
+pnpm run fmt:check          # Oxfmt (check only)
+pnpm run check              # format check + lint + typecheck
+pnpm run test               # Playwright tests
+pnpm run build              # typecheck + build to backend/app/frontend, served by FastAPI
+pnpm exec vp toolchain      # show bundled Vite+ tool versions
 ```
 
 ## Environment

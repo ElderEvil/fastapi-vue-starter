@@ -26,8 +26,8 @@ uv run fastapi dev
 In another terminal, from the project root, install the frontend dependencies and start the Vite development server:
 
 ```bash
-bun install
-bun run dev
+pnpm install
+pnpm dev
 ```
 
 Now you can open these URLs:
@@ -44,10 +44,10 @@ The frontend development server uses the backend at `http://localhost:8000`, as 
 
 ### Frontend Served by FastAPI
 
-Build the frontend from the `frontend` directory:
+Build the frontend from the project root (or from `frontend/`):
 
 ```bash
-bun run build
+pnpm run build
 ```
 
 The build is written to `backend/app/frontend` and served by FastAPI at <http://localhost:8000>. Rebuild the frontend after making frontend changes.
