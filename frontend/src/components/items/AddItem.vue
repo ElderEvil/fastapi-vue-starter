@@ -100,7 +100,11 @@ function onSubmit() {
         </div>
 
         <DialogFooter>
-          <Button variant="outline" :disabled="isPending" @click="isOpen = false">
+          <Button
+            variant="outline"
+            :disabled="isPending"
+            @click="isOpen = false"
+          >
             Cancel
           </Button>
           <LoadingButton type="submit" :loading="isPending">Save</LoadingButton>

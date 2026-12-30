@@ -96,7 +96,12 @@ function onCancel() {
         />
         <p
           v-else
-          :class="cn('max-w-sm truncate py-2', !form.values.full_name && 'text-muted-foreground')"
+          :class="
+            cn(
+              'max-w-sm truncate py-2',
+              !form.values.full_name && 'text-muted-foreground',
+            )
+          "
         >
           {{ form.values.full_name || "N/A" }}
         </p>

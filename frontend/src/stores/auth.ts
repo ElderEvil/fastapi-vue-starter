@@ -33,11 +33,11 @@ export function useAuth() {
       UsersService.registerUser({ body: data }),
     onSuccess: () => {
       showSuccessToast("User registered successfully")
-      router.push("/login")
+      void router.push("/login")
     },
     onError: (err) => handleError(showErrorToast, err),
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ["users"] })
+      void queryClient.invalidateQueries({ queryKey: ["users"] })
     },
   })
 
@@ -52,7 +52,7 @@ export function useAuth() {
     mutationFn: login,
     onSuccess: () => {
       queryClient.removeQueries({ queryKey: ["currentUser"] })
-      router.push("/")
+      void router.push("/")
     },
     onError: (err) => handleError(showErrorToast, err),
   })
@@ -60,7 +60,7 @@ export function useAuth() {
   const logout = () => {
     localStorage.removeItem("access_token")
     queryClient.clear()
-    router.push("/login")
+    void router.push("/login")
   }
 
   return {

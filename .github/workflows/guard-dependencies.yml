@@ -27,7 +27,8 @@ jobs:
               'package.json',
               'frontend/package.json',
               'packages/react-email/package.json',
-              'bun.lock',
+              'pnpm-lock.yaml',
+              'pnpm-workspace.yaml',
             ]);
 
             const pullRequests = await github.paginate(github.rest.pulls.list, {

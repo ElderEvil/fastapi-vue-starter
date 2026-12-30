@@ -17,6 +17,8 @@ type LayoutProps = React.PropsWithChildren & {
   preview?: string
 }
 
+const year = new Date().getFullYear()
+
 export const Layout = ({
   project_name,
   title,
@@ -42,8 +44,7 @@ export const Layout = ({
               <Hr style={footerRuleStyle} />
               <Section>
                 <Text style={footerStyle}>
-                  © {new Date().getFullYear()} {project_name}. All rights
-                  reserved.
+                  © {year} {project_name}. All rights reserved.
                 </Text>
               </Section>
             </Column>

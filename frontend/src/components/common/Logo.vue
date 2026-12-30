@@ -45,7 +45,9 @@ const iconLogo = computed(() =>
       v-else
       :src="props.variant === 'full' ? fullLogo : iconLogo"
       alt="FastAPI"
-      :class="cn(props.variant === 'full' ? 'h-6 w-auto' : 'size-5', props.class)"
+      :class="
+        cn(props.variant === 'full' ? 'h-6 w-auto' : 'size-5', props.class)
+      "
     />
   </RouterLink>
   <template v-else>
@@ -59,7 +61,9 @@ const iconLogo = computed(() =>
       v-else
       :src="props.variant === 'full' ? fullLogo : iconLogo"
       alt="FastAPI"
-      :class="cn(props.variant === 'full' ? 'h-6 w-auto' : 'size-5', props.class)"
+      :class="
+        cn(props.variant === 'full' ? 'h-6 w-auto' : 'size-5', props.class)
+      "
     />
   </template>
 </template>

@@ -12,7 +12,7 @@ frontend is a maintained port, not a generated one.
 
 - ⚡ **FastAPI** backend: SQLModel, Pydantic, PostgreSQL, JWT auth, email password
   recovery, Alembic migrations, pytest.
-- 🚀 **Vue 3** frontend (this fork): Vite, TypeScript, Vue Router, TanStack Query
+- 🚀 **Vue 3** frontend (this fork): Vite+ (Vite 8 / Rolldown, Oxlint + Oxfmt via Oxc, `vp` CLI) on pnpm 12, TypeScript, Vue Router, TanStack Query
   for Vue, Tailwind CSS v4, hand-written shadcn-vue style primitives, lucide icons,
   vue-sonner toasts, zod validation, generated OpenAPI client (`@hey-api/openapi-ts`).
   Built into `backend/app/frontend` and served by FastAPI on the same domain.
@@ -42,13 +42,13 @@ uv sync
 uv run bash scripts/prestart.sh          # migrate + create first superuser
 uv run fastapi dev                       # API on :8000
 
-# in another terminal, from the repo root
-bun install
-bun run dev                              # Vite on :5173
+# in another terminal, from the repo root (Node 22.18+ / 24.11+, pnpm 12+)
+pnpm install
+pnpm dev                                 # Vite+ dev server on :5173
 ```
 
 Open <http://localhost:8000/docs> for the API and <http://localhost:8000> once the
-frontend is built (`cd frontend && bun run build`). Full details:
+frontend is built (`pnpm run build`). Full details:
 [development.md](./development.md), [deployment.md](./deployment.md),
 [deployment-docker-compose.md](./deployment-docker-compose.md).
 
@@ -131,11 +131,11 @@ Rules of thumb:
 # Backend (needs Postgres; `docker compose up -d db` first, or point DATABASE_URL at one)
 cd backend && uv run pytest -q
 
-# Frontend typecheck, lint and production build
-cd frontend && bun run build && bun run lint
+# Frontend format check, lint, typecheck and production build
+pnpm run check && pnpm run build
 
 # End-to-end (needs the stack running; defaults to localhost:5173)
-cd frontend && bunx playwright test --project=chromium
+cd frontend && pnpm exec playwright test --project=chromium
 ```
 
 ## Frontend notes
@@ -143,7 +143,12 @@ cd frontend && bunx playwright test --project=chromium
 - Pages: login, signup, recover password, reset password, dashboard, items CRUD,
   settings (profile / password / delete account), admin users, 404.
 - The generated API client in `frontend/src/client/` is framework-neutral and kept
-  as upstream generates it: `cd frontend && bun run generate-client`.
+  as upstream generates it: `cd frontend && pnpm run generate-client`.
+- Frontend scripts run through the project-local [Vite+](https://viteplus.dev/)
+  CLI (`vp`, installed by `vite-plus`); `pnpm exec vp toolchain` prints the
+  bundled Vite, Rolldown, Vitest and Oxc versions.
+- Linting and formatting use **Oxc** via Vite+ (`vp lint`/`vp fmt`/`vp check`,
+  configured in the root `vite.config.ts`); `pnpm run fmt` formats.
 - Theme: dark by default, light/system switchable, persisted in
   `localStorage['vite-ui-theme']`.
 - Sign-in stores the JWT in `localStorage['access_token']` (same contract as

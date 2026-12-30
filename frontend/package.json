@@ -4,13 +4,16 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vue-tsc -p tsconfig.build.json --noEmit && vite build",
-    "lint": "biome check --no-errors-on-unmatched --files-ignore-unknown=true ./src ./tests",
-    "preview": "vite preview",
+    "dev": "vp dev",
+    "build": "vue-tsc -p tsconfig.build.json --noEmit && vp build",
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check",
+    "check": "vp check",
+    "preview": "vp preview",
     "generate-client": "openapi-ts",
-    "test": "bunx playwright test",
-    "test:ui": "bunx playwright test --ui"
+    "test": "vp exec playwright test",
+    "test:ui": "vp exec playwright test --ui"
   },
   "dependencies": {
     "@tanstack/vue-query": "^5.108.9",
@@ -28,14 +31,14 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
     "@hey-api/openapi-ts": "0.97.3",
     "@playwright/test": "1.65.1",
     "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^6.1.2",
     "dotenv": "^18.0.10",
     "typescript": "^6.0.3",
-    "vite": "^8.3.8",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
     "vue-tsc": "^3.4.4"
   }
 }
