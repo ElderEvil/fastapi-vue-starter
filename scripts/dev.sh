@@ -2,6 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+bash scripts/start-db.sh
+
 # Give each server its own process group so Ctrl+C also stops its workers.
 set -m
 servers=()

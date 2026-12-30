@@ -137,6 +137,10 @@ You can also run `prek` manually on all files from the project root:
 uv run prek run --all-files
 ```
 
+## Start from Zed
+
+Use **FastAPI Vue: Start PostgreSQL** in Zed or run `bash scripts/start-db.sh` to start just the database. **FastAPI Vue: Start dev servers** waits for PostgreSQL before launching FastAPI and Vue. Both tasks leave the database running. They reuse the standalone `fastapi-vue-db` Podman container when present, otherwise they use Docker Compose or Podman Compose. Run the usual migrations on first setup. Start Mailpit separately for email testing.
+
 ## Local settings
 
 The backend reads `.env.local` after `.env`. Set `JWT_SECRET_KEY` there to sign login and reset tokens separately from `SECRET_KEY`. Generate a value with `openssl rand -hex 32`. Changing it invalidates outstanding tokens. Compose users should export the same value in their shell.

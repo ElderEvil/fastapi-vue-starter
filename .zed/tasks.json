@@ -6,6 +6,12 @@
     "allow_concurrent_runs": false
   },
   {
+    "label": "FastAPI Vue: Start PostgreSQL",
+    "command": "bash scripts/start-db.sh",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false
+  },
+  {
     "label": "FastAPI Vue: Start FastAPI",
     "command": "uv run fastapi dev",
     "cwd": "$ZED_WORKTREE_ROOT/backend",
