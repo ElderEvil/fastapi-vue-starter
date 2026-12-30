@@ -1,0 +1,20 @@
+[
+  {
+    "label": "FastAPI Vue: Start dev servers",
+    "command": "bash scripts/dev.sh",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "FastAPI Vue: Start FastAPI",
+    "command": "uv run fastapi dev",
+    "cwd": "$ZED_WORKTREE_ROOT/backend",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "FastAPI Vue: Start Vue",
+    "command": "pnpm dev",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false
+  }
+]

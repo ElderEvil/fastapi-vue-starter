@@ -136,3 +136,38 @@ You can also run `prek` manually on all files from the project root:
 ```bash
 uv run prek run --all-files
 ```
+
+## Local settings
+
+The backend reads `.env.local` after `.env`. Set `JWT_SECRET_KEY` there to sign login and reset tokens separately from `SECRET_KEY`. Generate a value with `openssl rand -hex 32`. Changing it invalidates outstanding tokens. Compose users should export the same value in their shell.
+
+## Standalone Podman
+
+These commands use rootless Podman and the repository's local development defaults. Run them once to create the containers. If a container already exists, use `podman start` for it and skip its creation command.
+
+```bash
+podman run -d --name fastapi-vue-db \
+  -p 127.0.0.1:5432:5432 \
+  -e POSTGRES_DB=app -e POSTGRES_PASSWORD=changethis \
+  -v fastapi-vue-pgdata:/var/lib/postgresql \
+  docker.io/library/postgres:19-alpine
+
+podman run -d --name fastapi-vue-mailpit \
+  -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 \
+  docker.io/axllent/mailpit:latest
+```
+
+Wait for PostgreSQL to accept connections before running migrations.
+
+```bash
+podman exec fastapi-vue-db pg_isready -h 127.0.0.1 -U postgres -d app
+```
+
+If PostgreSQL is still starting, repeat the check. Open [Mailpit](http://localhost:8025) to view local email. Continue with the [quick start](./README.md#quick-start-local) at `cd backend` or follow [local development](#local-development) for live reload.
+
+Stop and restart the same containers between sessions. The named volume keeps the application database across restarts.
+
+```bash
+podman stop fastapi-vue-db fastapi-vue-mailpit
+podman start fastapi-vue-db fastapi-vue-mailpit
+```

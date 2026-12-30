@@ -31,7 +31,7 @@ uv run bash scripts/test.sh              # full test suite (requires Postgres)
 env -u PYTHONPATH uv run --extra ai pytest tests/ai -q   # AI tests: no DB, no network, no keys
 uv run --extra ai ruff check app tests
 uv run --extra ai ruff format app tests
-uv run --extra ai mypy app/ai app/api/routes/ai.py
+uv run --extra ai ty check app
 ```
 
 ### Optional Pydantic AI integration
@@ -63,3 +63,9 @@ pnpm exec vp toolchain      # show bundled Vite+ tool versions
 
 - Root `.env` holds local development defaults and is read by the backend from `backend/` via `../.env`.
 - Never commit real secrets or API keys; deployment secrets belong in deployment configuration, not `.env`.
+
+## Feature boundaries
+
+Group new backend features in `backend/app/modules/<feature>/` and Vue features in `frontend/src/features/<feature>/`. Keep HTTP handling in routes, business rules and transaction boundaries in services, and SQLModel persistence in repositories. Introduce these layers when the feature needs them. Keep shared UI primitives in `frontend/src/components/ui/` and update `/styleguide` for new semantic tokens.
+
+Use named subclasses of `evillab_kit.Page[T]` for paginated APIs. Return only public messages in `DomainError` exceptions. Use `X-Request-ID` to correlate requests with application logs.
