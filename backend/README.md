@@ -143,3 +143,7 @@ Once you are done, regenerate the templates used by the application:
 ```console
 $ pnpm run email:export
 ```
+
+## Shared authentication and settings
+
+The backend uses `evillab-kit[auth]` for Argon2 password hashes, legacy bcrypt upgrades, signed access and password reset tokens, PostgreSQL URL normalization and the development placeholder check. This application owns signing keys, token lifetimes, account lookup, HTTP responses and committing any password upgrade. Preserve the current signing key during migration so existing sessions remain valid.
