@@ -162,3 +162,9 @@ cd frontend && pnpm exec playwright test --project=chromium
 Built on [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template)
 (MIT). See [LICENSE](./LICENSE) and [release-notes.md](./release-notes.md) for
 upstream history.
+
+## Appearance
+
+The appearance menu previews four palettes in Light, Dark or System mode. The browser remembers the palette and mode separately. Set `VITE_DEFAULT_PALETTE` at build time to `catppuccin` (default), `blood`, `hemo` or `hetzner`.
+
+[Catppuccin](https://github.com/catppuccin/palette) uses Latte and Mocha ([license](docs/LICENSE.catppuccin)). [Blood and Hemo](https://github.com/kimusan/blood-theme) use custom light variants ([license](docs/LICENSE.blood)).

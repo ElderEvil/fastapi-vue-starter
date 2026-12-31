@@ -86,7 +86,7 @@ const email = ref("")
 
 function notify() {
   toast.success("Profile saved", {
-    description: "FastAPI Vue — Catppuccin Mocha toasts",
+    description: "FastAPI Vue — Theme preview",
   })
 }
 </script>
@@ -99,10 +99,10 @@ function notify() {
       </p>
       <h1 class="text-3xl font-semibold tracking-tight">Styleguide</h1>
       <p class="max-w-2xl text-muted-foreground">
-        Catppuccin Mocha is the canonical theme. Every colour is a CSS variable:
-        the palette below feeds the semantic tokens, and the shadcn-style
-        primitives in <code class="text-lavender">components/ui</code> consume
-        those tokens.
+        Switch between Catppuccin, Blood, Hemo and Hetzner in the appearance
+        menu. Every colour is a CSS variable: the palette below feeds the
+        semantic tokens, and the shadcn-style primitives in
+        <code class="text-lavender">components/ui</code> consume those tokens.
       </p>
     </header>
 
@@ -152,7 +152,7 @@ function notify() {
           <p class="text-2xl font-semibold">Heading 2xl</p>
           <p class="text-xl font-semibold">Heading xl</p>
           <p class="text-base">
-            Body text in Catppuccin Mocha —
+            Body text in the active palette —
             <span class="text-subtext0">subtext</span>,
             <span class="text-lavender">lavender link</span>,
             <span class="text-mauve">mauve accent</span>.
