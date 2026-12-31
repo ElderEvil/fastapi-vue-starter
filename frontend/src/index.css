@@ -203,6 +203,205 @@
   --sidebar-ring: var(--ctp-lavender);
 }
 
+/*
+ * Palette layer. The --ctp-* names below are role tokens (Catppuccin-named)
+ * that every palette fills: accents (rosewater..lavender), text/overlay
+ * (text..overlay0) and surfaces (surface2..crust). The semantic tokens above
+ * resolve against whichever palette is active on <html>, so a theme only
+ * overrides the 26 role tokens and never the semantic ones.
+ *
+ * Themes, selected by data-theme on <html> (absent = catppuccin):
+ *   catppuccin  — Latte (light) / Mocha (dark)
+ *   hemo        — midnight plum and pastel pink (kimusan/blood-theme, palette/hemo.json, docs/LICENSE.blood). Light mode is a local adaptation.
+ *   blood       — crimson on charcoal with a warm paper light mode (same license as Hemo)
+ *   hetzner     — red and slate
+ * The attribute selectors below are more specific than :root/.light/.dark, so
+ * they win regardless of source order.
+ */
+:is(html, .palette-preview)[data-theme="hemo"].light {
+  --ctp-rosewater: #914359;
+  --ctp-flamingo: #9f385f;
+  --ctp-pink: #b11a61;
+  --ctp-mauve: #733e9e;
+  --ctp-red: #b31545;
+  --ctp-maroon: #8d2041;
+  --ctp-peach: #99471d;
+  --ctp-yellow: #83570b;
+  --ctp-green: #176549;
+  --ctp-teal: #116366;
+  --ctp-sky: #186085;
+  --ctp-sapphire: #245a94;
+  --ctp-blue: #48439d;
+  --ctp-lavender: #9d2055;
+  --ctp-text: #291732;
+  --ctp-subtext1: #493354;
+  --ctp-subtext0: #62486a;
+  --ctp-overlay2: #785b80;
+  --ctp-overlay1: #997da0;
+  --ctp-overlay0: #b69dbb;
+  --ctp-surface2: #d5bbd5;
+  --ctp-surface1: #e5cfe2;
+  --ctp-surface0: #f4e4ef;
+  --ctp-base: #fff3f6;
+  --ctp-mantle: #f9edf5;
+  --ctp-crust: #f1dfee;
+}
+
+:is(html, .palette-preview)[data-theme="hemo"].dark {
+  --ctp-rosewater: #fff3ec;
+  --ctp-flamingo: #ff93ae;
+  --ctp-pink: #ff93ae;
+  --ctp-mauve: #cdb8ff;
+  --ctp-red: #ff5e90;
+  --ctp-maroon: #ff93ae;
+  --ctp-peach: #ffc9a8;
+  --ctp-yellow: #ffe6a3;
+  --ctp-green: #9ff0d0;
+  --ctp-teal: #9de8e0;
+  --ctp-sky: #bcebff;
+  --ctp-sapphire: #a8e0ff;
+  --ctp-blue: #c4c8ff;
+  --ctp-lavender: #ff8fb1;
+  --ctp-text: #f7e6ee;
+  --ctp-subtext1: #f1d5e3;
+  --ctp-subtext0: #c5b0ce;
+  --ctp-overlay2: #c497ad;
+  --ctp-overlay1: #a4819a;
+  --ctp-overlay0: #87678e;
+  --ctp-surface2: #705576;
+  --ctp-surface1: #544061;
+  --ctp-surface0: #352a4a;
+  --ctp-base: #161127;
+  --ctp-mantle: #1d1730;
+  --ctp-crust: #120d21;
+}
+
+:is(html, .palette-preview)[data-theme="hetzner"].light {
+  --ctp-rosewater: #c2564f;
+  --ctp-flamingo: #be3a4a;
+  --ctp-pink: #db2777;
+  --ctp-mauve: #9333ea;
+  --ctp-red: #c62828;
+  --ctp-maroon: #9f1239;
+  --ctp-peach: #c2410c;
+  --ctp-yellow: #b45309;
+  --ctp-green: #15803d;
+  --ctp-teal: #0f766e;
+  --ctp-sky: #0369a1;
+  --ctp-sapphire: #0e7490;
+  --ctp-blue: #1d4ed8;
+  --ctp-lavender: #d50c2d;
+  --ctp-text: #111827;
+  --ctp-subtext1: #374151;
+  --ctp-subtext0: #4b5563;
+  --ctp-overlay2: #5f6977;
+  --ctp-overlay1: #7c8694;
+  --ctp-overlay0: #9aa3b0;
+  --ctp-surface2: #c9cfd9;
+  --ctp-surface1: #dce0e7;
+  --ctp-surface0: #e9ecf1;
+  --ctp-base: #ffffff;
+  --ctp-mantle: #f6f7f9;
+  --ctp-crust: #eceef2;
+}
+
+:is(html, .palette-preview)[data-theme="hetzner"].dark {
+  --ctp-rosewater: #f5c2c0;
+  --ctp-flamingo: #f08a8a;
+  --ctp-pink: #f472b6;
+  --ctp-mauve: #d8a0ff;
+  --ctp-red: #f87171;
+  --ctp-maroon: #c94f4f;
+  --ctp-peach: #fdba74;
+  --ctp-yellow: #fcd34d;
+  --ctp-green: #4ade80;
+  --ctp-teal: #2dd4bf;
+  --ctp-sky: #38bdf8;
+  --ctp-sapphire: #0ea5e9;
+  --ctp-blue: #60a5fa;
+  --ctp-lavender: #f05a6e;
+  --ctp-text: #e6eaf0;
+  --ctp-subtext1: #bac2ce;
+  --ctp-subtext0: #9ba5b4;
+  --ctp-overlay2: #8a94a3;
+  --ctp-overlay1: #6b7686;
+  --ctp-overlay0: #4a5361;
+  --ctp-surface2: #2e3541;
+  --ctp-surface1: #222831;
+  --ctp-surface0: #161a20;
+  --ctp-base: #0b0d10;
+  --ctp-mantle: #07090b;
+  --ctp-crust: #050607;
+}
+
+:is(html, .palette-preview)[data-theme="blood"].light {
+  --ctp-rosewater: #9a4252;
+  --ctp-flamingo: #b8162e;
+  --ctp-pink: #ac3158;
+  --ctp-mauve: #815072;
+  --ctp-red: #b8162e;
+  --ctp-maroon: #961c32;
+  --ctp-peach: #924500;
+  --ctp-yellow: #78571c;
+  --ctp-green: #38622e;
+  --ctp-teal: #28605d;
+  --ctp-sky: #30577a;
+  --ctp-sapphire: #325977;
+  --ctp-blue: #30577a;
+  --ctp-lavender: #b8162e;
+  --ctp-text: #231e1c;
+  --ctp-subtext1: #5f5953;
+  --ctp-subtext0: #675f56;
+  --ctp-overlay2: #736966;
+  --ctp-overlay1: #817b76;
+  --ctp-overlay0: #a59c90;
+  --ctp-surface2: #d9cfc6;
+  --ctp-surface1: #ded8ce;
+  --ctp-surface0: #eee9df;
+  --ctp-base: #faf8f3;
+  --ctp-mantle: #f1ede6;
+  --ctp-crust: #eee9df;
+}
+
+:is(html, .palette-preview)[data-theme="blood"].dark {
+  --ctp-rosewater: #f2b5b8;
+  --ctp-flamingo: #d94a5e;
+  --ctp-pink: #eb8594;
+  --ctp-mauve: #b86b86;
+  --ctp-red: #ff4258;
+  --ctp-maroon: #e8324c;
+  --ctp-peach: #e2cf9e;
+  --ctp-yellow: #d1bc8c;
+  --ctp-green: #9ccb7e;
+  --ctp-teal: #78a8a3;
+  --ctp-sky: #94b0c9;
+  --ctp-sapphire: #7a95ad;
+  --ctp-blue: #94b0c9;
+  --ctp-lavender: #ff4258;
+  --ctp-text: #e3e1dd;
+  --ctp-subtext1: #a2a2a2;
+  --ctp-subtext0: #a8a195;
+  --ctp-overlay2: #888888;
+  --ctp-overlay1: #686868;
+  --ctp-overlay0: #454545;
+  --ctp-surface2: #36171f;
+  --ctp-surface1: #262626;
+  --ctp-surface0: #1d1d1d;
+  --ctp-base: #0a0a0a;
+  --ctp-mantle: #111111;
+  --ctp-crust: #050505;
+}
+
+.palette-preview {
+  background-image: conic-gradient(
+    from -45deg,
+    var(--ctp-lavender) 0 25%,
+    var(--ctp-yellow) 25% 50%,
+    var(--ctp-green) 50% 75%,
+    var(--ctp-base) 75% 100%
+  );
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

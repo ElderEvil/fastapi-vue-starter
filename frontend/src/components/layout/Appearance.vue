@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { Monitor, Moon, Sun } from "lucide-vue-next"
+import { Check, Monitor, Moon, Sun } from "lucide-vue-next"
 
 import DropdownMenu from "@/components/ui/DropdownMenu.vue"
 import DropdownMenuContent from "@/components/ui/DropdownMenuContent.vue"
 import DropdownMenuItem from "@/components/ui/DropdownMenuItem.vue"
 import DropdownMenuTrigger from "@/components/ui/DropdownMenuTrigger.vue"
-import { useTheme } from "@/lib/theme"
+import DropdownMenuLabel from "@/components/ui/DropdownMenuLabel.vue"
+import DropdownMenuSeparator from "@/components/ui/DropdownMenuSeparator.vue"
+import { palettes, useTheme } from "@/lib/theme"
 
-const { setTheme } = useTheme()
+const { palette, resolvedTheme, setPalette, setTheme } = useTheme()
 </script>
 
 <template>
@@ -26,7 +28,13 @@ const { setTheme } = useTheme()
         />
         <span class="sr-only">Toggle theme</span>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent
+        align="end"
+        class="w-48 max-h-[calc(100dvh-6rem)] overflow-y-auto"
+      >
+        <DropdownMenuLabel class="text-xs text-muted-foreground"
+          >Mode</DropdownMenuLabel
+        >
         <DropdownMenuItem data-testid="light-mode" @click="setTheme('light')">
           <Sun class="mr-2 h-4 w-4" />
           Light
@@ -38,6 +46,30 @@ const { setTheme } = useTheme()
         <DropdownMenuItem @click="setTheme('system')">
           <Monitor class="mr-2 h-4 w-4" />
           System
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel class="text-xs text-muted-foreground"
+          >Palette</DropdownMenuLabel
+        >
+        <DropdownMenuItem
+          v-for="item in palettes"
+          :key="item.id"
+          :data-testid="`palette-${item.id}`"
+          :aria-current="palette === item.id"
+          @click="setPalette(item.id)"
+        >
+          <span
+            class="palette-preview size-5 shrink-0 rounded-full ring-1 ring-current/20"
+            :data-theme="item.id"
+            :class="resolvedTheme"
+            aria-hidden="true"
+          />
+          {{ item.label }}
+          <Check
+            v-if="palette === item.id"
+            class="ml-auto"
+            aria-hidden="true"
+          />
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
