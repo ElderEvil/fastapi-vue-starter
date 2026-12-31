@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue"
+import { onMounted, reactive, ref, watch } from "vue"
 import { toast } from "vue-sonner"
 
 import Alert from "@/components/ui/Alert.vue"
@@ -15,49 +15,50 @@ import Input from "@/components/ui/Input.vue"
 import Label from "@/components/ui/Label.vue"
 import Separator from "@/components/ui/Separator.vue"
 import Skeleton from "@/components/ui/Skeleton.vue"
+import { useTheme } from "@/lib/theme"
 
-type Swatch = { name: string; token: string; hex: string }
+type Swatch = { name: string; token: string }
 
 const paletteGroups: { title: string; swatches: Swatch[] }[] = [
   {
     title: "Accents",
     swatches: [
-      { name: "Rosewater", token: "rosewater", hex: "#f5e0dc" },
-      { name: "Flamingo", token: "flamingo", hex: "#f2cdcd" },
-      { name: "Pink", token: "pink", hex: "#f5c2e7" },
-      { name: "Mauve", token: "mauve", hex: "#cba6f7" },
-      { name: "Red", token: "red", hex: "#f38ba8" },
-      { name: "Maroon", token: "maroon", hex: "#eba0ac" },
-      { name: "Peach", token: "peach", hex: "#fab387" },
-      { name: "Yellow", token: "yellow", hex: "#f9e2af" },
-      { name: "Green", token: "green", hex: "#a6e3a1" },
-      { name: "Teal", token: "teal", hex: "#94e2d5" },
-      { name: "Sky", token: "sky", hex: "#89dceb" },
-      { name: "Sapphire", token: "sapphire", hex: "#74c7ec" },
-      { name: "Blue", token: "blue", hex: "#89b4fa" },
-      { name: "Lavender", token: "lavender", hex: "#b4befe" },
+      { name: "Rosewater", token: "rosewater" },
+      { name: "Flamingo", token: "flamingo" },
+      { name: "Pink", token: "pink" },
+      { name: "Mauve", token: "mauve" },
+      { name: "Red", token: "red" },
+      { name: "Maroon", token: "maroon" },
+      { name: "Peach", token: "peach" },
+      { name: "Yellow", token: "yellow" },
+      { name: "Green", token: "green" },
+      { name: "Teal", token: "teal" },
+      { name: "Sky", token: "sky" },
+      { name: "Sapphire", token: "sapphire" },
+      { name: "Blue", token: "blue" },
+      { name: "Lavender", token: "lavender" },
     ],
   },
   {
     title: "Text & overlays",
     swatches: [
-      { name: "Text", token: "text", hex: "#cdd6f4" },
-      { name: "Subtext 1", token: "subtext1", hex: "#bac2de" },
-      { name: "Subtext 0", token: "subtext0", hex: "#a6adc8" },
-      { name: "Overlay 2", token: "overlay2", hex: "#9399b2" },
-      { name: "Overlay 1", token: "overlay1", hex: "#7f849c" },
-      { name: "Overlay 0", token: "overlay0", hex: "#6c7086" },
+      { name: "Text", token: "text" },
+      { name: "Subtext 1", token: "subtext1" },
+      { name: "Subtext 0", token: "subtext0" },
+      { name: "Overlay 2", token: "overlay2" },
+      { name: "Overlay 1", token: "overlay1" },
+      { name: "Overlay 0", token: "overlay0" },
     ],
   },
   {
     title: "Surfaces",
     swatches: [
-      { name: "Surface 2", token: "surface2", hex: "#585b70" },
-      { name: "Surface 1", token: "surface1", hex: "#45475a" },
-      { name: "Surface 0", token: "surface0", hex: "#313244" },
-      { name: "Base", token: "base", hex: "#1e1e2e" },
-      { name: "Mantle", token: "mantle", hex: "#181825" },
-      { name: "Crust", token: "crust", hex: "#11111b" },
+      { name: "Surface 2", token: "surface2" },
+      { name: "Surface 1", token: "surface1" },
+      { name: "Surface 0", token: "surface0" },
+      { name: "Base", token: "base" },
+      { name: "Mantle", token: "mantle" },
+      { name: "Crust", token: "crust" },
     ],
   },
 ]
@@ -83,6 +84,22 @@ const semanticTokens = [
 
 const inputValue = ref("https://example.com")
 const email = ref("")
+
+const { palette, resolvedTheme } = useTheme()
+const swatchValues = reactive<Record<string, string>>({})
+
+function readSwatches() {
+  const styles = getComputedStyle(document.documentElement)
+  for (const group of paletteGroups) {
+    for (const swatch of group.swatches) {
+      const value = styles.getPropertyValue(`--ctp-${swatch.token}`).trim()
+      swatchValues[swatch.token] = value || "—"
+    }
+  }
+}
+
+onMounted(readSwatches)
+watch([palette, resolvedTheme], readSwatches, { flush: "post" })
 
 function notify() {
   toast.success("Profile saved", {
@@ -116,11 +133,14 @@ function notify() {
             :key="swatch.token"
             class="overflow-hidden rounded-lg border bg-card"
           >
-            <div class="h-14 w-full" :style="{ backgroundColor: swatch.hex }" />
+            <div
+              class="h-14 w-full"
+              :style="{ backgroundColor: swatchValues[swatch.token] }"
+            />
             <div class="space-y-0.5 px-3 py-2">
               <p class="text-sm font-medium">{{ swatch.name }}</p>
               <p class="font-mono text-[11px] text-muted-foreground">
-                --ctp-{{ swatch.token }} · {{ swatch.hex }}
+                --ctp-{{ swatch.token }} · {{ swatchValues[swatch.token] }}
               </p>
             </div>
           </div>
