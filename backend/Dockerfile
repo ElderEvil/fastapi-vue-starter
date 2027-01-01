@@ -1,4 +1,4 @@
-FROM node:24-alpine AS frontend-build
+FROM node:26-alpine AS frontend-build
 
 WORKDIR /app
 
@@ -17,7 +17,7 @@ ARG VITE_API_URL=
 RUN pnpm --filter frontend build
 
 
-FROM python:3.14
+FROM python:3.15
 
 ENV PYTHONUNBUFFERED=1
 
